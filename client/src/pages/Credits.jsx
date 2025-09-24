@@ -1,0 +1,47 @@
+import React, { useEffect, useState } from 'react'
+import { dummyPlans } from '../assets/assets'
+import Loading from './Loading'              // yaha loading.jsx file ko importy kiye hai
+
+const Credits = () => {
+
+  const [plans, setPlans] = useState([])          // yaha hum membership ka plans ke liye state banaye hai taki user membership le sake taki wo jitna chahe utna images generate krwa sake. Q ki free mai bas kuch he credits milega jisse user iss quickgpt ko use kr payega. toh yaha credits ke liye plans ka state bana rahe hai   
+  const [loading, setLoading] = useState(true)       // yaha hum yeh loading ke liye state banaye hai taki jab tak credits ka plane purchase kr rahe honge tab tak yeh loading animation show hoga isliye true likhe hai 
+
+  const fetchPlans = async () => {                //  isse hum credit ka plans ko fetch kr sake isliye yeh function banaye hai.  yaha  credit ka plans fetch krna means ki hum jo in future jo bhi plans ko purchase karenge taki user utna hamara yeh app use kr payega uske liye yeh function hai
+    setPlans(dummyPlans)           // yaha hum jo dummy plans ko store krke rakhe hai wo show karwayenge credits wale page mai toh usko he yaha use kiye hai 
+    setLoading(false)           // or ek bar plans purchase  ho jayenge toh loading band ho jayega.  
+  }
+
+
+  useEffect(()=> {
+    fetchPlans()                //  yaha hum fetchPlans nam ka jo function banaye thae usko use kr rahe hai 
+  },[])
+
+  if(loading) return <Loading />                //  jab tak loading true rahega tab tak loading animation show hota rahega isliye yeh likhe hai or yaha pe hum loading.jsx file ko access krke loading animation ko use kr rahe hai
+
+  return (
+    <div className='max-w-7xl h-screen overflow-y-scroll mx-auto px-4 sm:px-6 lg:px-8 py-12'>
+      <h2 className='text-3xl font-semibold text-center mb-10 xl:mt-30 text-gray-800 dark:text-white'>Credit Plans</h2>
+      <div className='flex flex-wrap justify-center gap-8'>
+        {plans.map((plan)=>(
+          <div key={plan._id} className={`border border-gray-200 dark:border-purple-700 rounded-lg shadow hover:shadow-lg transition-shadow p-6 min-w-[300px] flex flex-col ${plan._id === "pro" ? "bg-purple-50 dark:bg-purple-900" : "bg-white dark:bg-transparent"}`}>
+            <div className='flex-1'>
+              <h3 className='text-xl font-semibold text-gray-900 dark:text-white mb-2'>{plan.name}</h3>
+              <p className='text-2xl font-bold text-purple-600 dark:text-purple-300 mb-4'>${plan.price}
+                <span className='text-base font-normal text-gray-600 dark:text-purple-200'>{' '}/ {plan.credits} credits</span>
+              </p>
+              <ul className='list-disc list-inside text-sm text-gray-700 dark:text-purple-200 space-y-1'>
+                {plan.features.map((feature, index)=> (            //     yaha isse har ek plans mai kya kya features milega wo show karwaye hai 
+                  <li key={index}>{feature}</li>
+                ))}
+              </ul>
+            </div>
+            <button className='mt-6 bg-purple-600 hover:bg-purple-700 active-800 text-white font-medium py-2 rounded transition-colors cursor-pointer'>Buy Now</button>        {/*  yaha hum har ek plans ke sath ek buy now ka button add kiye hai  */}
+          </div>
+        ))}
+      </div>
+    </div>              // jab loading false hoga toh yeh div show hoga jisme credit purchase plans hai 
+  )
+}
+
+export default Credits

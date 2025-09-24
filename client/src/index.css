@@ -1,0 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');      /* yaha hum google font se font laye hai outfit nam ka  */        
+
+@import "tailwindcss";   
+
+
+/* isse hum dark and light mode set kr rahe hai jo niche likhe hai  */
+@custom-variant dark (&:where(.dark, .dark *));              
+
+*{
+  font-family: "Outfit", sans-serif;          /*  yaha hum google font se font liye hai or yeh humare pure website pe yahi font use hoga */
+}
+
+@theme {
+  --color-primary: #E6CCFF;
+}
+::-webkit-scrollbar {            /*   isse humare iss application mai scrollbar ko hide kr rahe hai */
+  display: none;
+}
+
+.reset-tw :not(pre):not(code){           /* yaha hum yeh styling => message.jsx file mai ai generated message show karwane ke liye div banaye hai uske liye he yeh styling hai */
+  all: revert;
+}
+
+
+.loader div:nth-child(2){             /*  yaha yeh styling hum banaye hai three dots loading ke liye jo ki chatbox.jsx file mai hai */
+  animation-delay: 0.2s;
+}
+
+.loader div:nth-child(3){             /*  yaha yeh styling hum banaye hai three dots loading ke liye jo ki chatbox.jsx file mai hai */
+  animation-delay: 0.4s;
+}
+

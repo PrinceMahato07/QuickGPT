@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom'
 const Loading = () => {
 
   const navigate = useNavigate()      // isko hum path set krne ke liye use kr rahe hai jaise niche jaha navigate ko use kiye hai th waha pe hum => / ko as a path bheje hai 
+  
 
   useEffect(()=> {
     const timeout = setTimeout(()=> {

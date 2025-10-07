@@ -1,15 +1,30 @@
 import React, { useEffect, useState } from 'react'
 import { dummyPublishedImages } from '../assets/assets'
 import Loading from './Loading'             // yaha loading.jsx file ko importy kiye hai
+import { useAppContext } from '../context/AppContext'
+import toast from 'react-hot-toast'
 
 const Community = () => {
 
   const [images, setImages] = useState([])    // yaha hum yeh image ke liye state banaye hai taki images store ho sake.   
   const [loading, setLoading] = useState(true)       // yaha hum yeh loading ke liye state banaye hai taki jab tak images store nhi hoga tab tak yeh loading animation show hoga isliye true likhe hai 
+  const {axios} = useAppContext()
+
 
   const fetchImages = async () => {            //  isse hum images ko fetch kr sake isliye yeh function banaye hai.  yaha image fetch krna means ki hum jo infuture jo bhi image ko generate karwayenge ai se wo sare images ko community mai store karwana hai 
-    setImages(dummyPublishedImages)            // yaha hum jo dummy images ko store krke rakhe hai wo show karwayenge community wale page mai toh usko he yah ause kiye hai 
-    setLoading(false)                      // or ek bar images fetch ho jayenge toh loading band ho jayega.  
+    // setImages(dummyPublishedImages)            // yaha hum jo dummy images ko store krke rakhe hai wo show karwayenge community wale page mai toh usko he yah ause kiye hai 
+    // setLoading(false)                      // or ek bar images fetch ho jayenge toh loading band ho jayega.  
+    try {
+      const {data} =await axios.get('/api/user/published-images')
+      if (data.success) {
+        setImages(data.images)
+      }else{
+        toast.error(data.message)
+      }
+    } catch (error) {
+      toast.error(error.message)
+    }
+    setLoading(false)
   }
 
 

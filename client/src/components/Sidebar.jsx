@@ -2,13 +2,36 @@ import React, {useState} from 'react'
 import {useAppContext } from '../context/AppContext'
 import { assets } from '../assets/assets'
 import moment from 'moment';                          //  hum time ko thik se show karwane ke liye ek npm ka package ko use kr rahe hai jo ki hai moment => npm i moment uske baad hum iss package ko import kr rahe hai yaha pe or isko niche mai use kiye hai 
+import toast from 'react-hot-toast';
 
 
 const Sidebar = ({ isMenuOpen, setIsMenuOpen }) => {             // app.jsx file mai jo 
 
-  const {chats, setSelectedChat, theme, setTheme, user, navigate } = useAppContext()   // yaha hum appContext.jsx file ko use kr rahe hai or usme jo hum usestate function banaye thae usme yeh sara chiz ko likhe thae usko bhi yaha use kr rahe hai
+  const {chats, setSelectedChat, theme, setTheme, user, navigate, createNewChat, axios, setChats, fetchUsersChats, setToken, token } = useAppContext()   // yaha hum appContext.jsx file ko use kr rahe hai or usme jo hum usestate function banaye thae usme yeh sara chiz ko likhe thae usko bhi yaha use kr rahe hai
   const [search, setSearch] = useState(' ')              // yeh search box ke liye usestate ko define kiye hai and yahi isme he  hum search history bhi dekh sakte hai 
 
+
+  const logout = () => {
+    localStorage.removeItem('token')
+    setToken(null)
+    toast.success('Logged out successfully')
+  }
+
+  const deleteChat = async (e, chatId) => {
+    try {
+      e.stopPropagation()
+      const confirm = window.confirm('Are you sure you want to delete this chat ?')
+      if(!confirm ) return
+      const { data } = await axios.post('/api/chat/delete', {chatId}, {headers: {Authorization: token}})
+      if(data.success){
+        setChats(prev => prev.filter(chat => chat._id !== chatId))
+        await fetchUsersChats()
+        toast.success(data.message)
+      }
+    } catch (error) {
+        toast.error(error.message)
+    }
+  }
 
 
   return (
@@ -19,7 +42,7 @@ const Sidebar = ({ isMenuOpen, setIsMenuOpen }) => {             // app.jsx file
       className= 'w-full max-w-48' /> 
 
       { /* yaha hum New chat ke liye button banayenge niche */ }
-      <button className='flex justify-center items-center w-full py-2 mt-10 text-white bg-gradient-to-r from-[#A456F7] to-[#3D81F6] text-sm rounded-md cursor-pointer'>       {/* yeh styling hai humare new chat button ka  */}
+      <button onClick={createNewChat} className='flex justify-center items-center w-full py-2 mt-10 text-white bg-gradient-to-r from-[#A456F7] to-[#3D81F6] text-sm rounded-md cursor-pointer'>       {/* yeh styling hai humare new chat button ka  */}
         <span className='mr-2 text-xl'>+</span> NewChat
       </button>    
 
@@ -46,7 +69,8 @@ const Sidebar = ({ isMenuOpen, setIsMenuOpen }) => {             // app.jsx file
                   {moment(chat.updatedAt).fromNow()}       {/* isse hum time show karwa rahe hai humare chat ka ki kab search kiye thae */}           
                 </p>
               </div>
-              <img src={assets.bin_icon} className='hidden group-hover:block w-4 cursor-pointer not-dark:invert' alt="" />              {/* yaha isse humare serach history mai har ek ke pas ek delete ke loye icon show karega */}
+              <img src={assets.bin_icon} className='hidden group-hover:block w-4 cursor-pointer not-dark:invert' alt="" 
+              onClick={e=> toast.promise(deleteChat(e, chat._id), {loading:'deleting....'})}  />              {/* yaha isse humare serach history mai har ek ke pas ek delete ke loye icon show karega */}
             </div>
           ))  
         }
@@ -92,7 +116,7 @@ const Sidebar = ({ isMenuOpen, setIsMenuOpen }) => {             // app.jsx file
       <div className='flex items-center gap-3 p-3 mt-4 border border-gray-300 dark:border-white/15 rounded-md cursor-pointer group'>    {/* yaha hum user Account ka name show krwane ke liye banaye hai div */}
         <img src={assets.user_icon} className='w-7 rounded-full' alt="" />      {/* yaha hum user ka icon ko show karwaye hai */}
         <p className='flex-1 text-sm dark:text-primary truncate'>{user ? user.name: 'Login your account'}</p>             {/* yaha hum user ka username show karwa rahe hai */}  
-        {user && <img src={assets.logout_icon} className='h-5 cursor-pointer hidden not-dark:invert group-hover:block'/>}            {/* yaha hum logout ka icon ko show karwaye hai wo bhi jab hum ispe hover karenge tab he show hoga yeh icon*/}   
+        {user && <img onClick={logout} src={assets.logout_icon} className='h-5 cursor-pointer hidden not-dark:invert group-hover:block'/>}            {/* yaha hum logout ka icon ko show karwaye hai wo bhi jab hum ispe hover karenge tab he show hoga yeh icon*/}   
       </div>
 
 

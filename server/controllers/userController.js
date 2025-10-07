@@ -55,7 +55,7 @@ export const loginUser = async (req, res)=> {      // yeh user login ke liye fun
 }    
 
 
-// API to get user data from user. yaha hum user se data lene k eliye controller function banaye hai 
+// API to get user data from user. yaha hum user se data lene ke liye controller function banaye hai 
 export const getUser = async (req, res)=> {      // yeh user ka data lene ke liye function hai 
     try {
         const user = req.user;
@@ -71,8 +71,8 @@ export const getUser = async (req, res)=> {      // yeh user ka data lene ke liy
 
 export const getPublishedImages = async (req, res) => {
     try {
-        const publicImageMessages = await Chat.aggregate([
-            {$unwind: "$messages"},
+        const publishedImageMessages = await Chat.aggregate([               // hum jo chat model banaye thae usko yaha use kr rahe hai 
+            {$unwind: "$messages"},             //   isse hum chat model se messages ko nikal rahe hai
             {
                 $match: {
                     "messages.isImage": true,
@@ -90,6 +90,6 @@ export const getPublishedImages = async (req, res) => {
 
         res.json({ success: true, images: publishedImageMessages.reverse()})
     } catch (error) {
-         return res.json({ success: false, message:error.message})   
+        return res.json({ success: false, message:error.message})   
     }
 }

@@ -1,4 +1,5 @@
 import React, { useState } from 'react'       // iss page mai basic code likhne ke liye => rafce likhte hai pehla line mai 
+import { useAppContext } from '../context/AppContext';
 
 const Login = () => {
 
@@ -6,9 +7,23 @@ const Login = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const {axios, setToken} = useAppContext()
 
   const handleSubmit = async (e) => {             //  yeh form ko submit krne ke liye function bana rahe hai 
     e.preventDefault();
+    const url = state === "login" ? '/api/user/login' : '/api/user/register'
+
+    try {
+        const {data} = await axios.post(url, {name, email, password})
+        if(data.success){
+            setToken(data.token)
+            localStorage.setItem('token', data.token)
+        }else{
+            toast.error(data.message)
+        }
+    } catch (error) {
+        toast.error(error.message)
+    }
   }
 
   return (

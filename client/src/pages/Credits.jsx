@@ -1,15 +1,44 @@
 import React, { useEffect, useState } from 'react'
 import { dummyPlans } from '../assets/assets'
 import Loading from './Loading'              // yaha loading.jsx file ko importy kiye hai
+import { useAppContext } from '../context/AppContext'
+import toast from 'react-hot-toast'
 
 const Credits = () => {
 
   const [plans, setPlans] = useState([])          // yaha hum membership ka plans ke liye state banaye hai taki user membership le sake taki wo jitna chahe utna images generate krwa sake. Q ki free mai bas kuch he credits milega jisse user iss quickgpt ko use kr payega. toh yaha credits ke liye plans ka state bana rahe hai   
   const [loading, setLoading] = useState(true)       // yaha hum yeh loading ke liye state banaye hai taki jab tak credits ka plane purchase kr rahe honge tab tak yeh loading animation show hoga isliye true likhe hai 
+  const {token, axios} = useAppContext()
 
   const fetchPlans = async () => {                //  isse hum credit ka plans ko fetch kr sake isliye yeh function banaye hai.  yaha  credit ka plans fetch krna means ki hum jo in future jo bhi plans ko purchase karenge taki user utna hamara yeh app use kr payega uske liye yeh function hai
-    setPlans(dummyPlans)           // yaha hum jo dummy plans ko store krke rakhe hai wo show karwayenge credits wale page mai toh usko he yaha use kiye hai 
-    setLoading(false)           // or ek bar plans purchase  ho jayenge toh loading band ho jayega.  
+    // setPlans(dummyPlans)           // yaha hum jo dummy plans ko store krke rakhe hai wo show karwayenge credits wale page mai toh usko he yaha use kiye hai 
+    // setLoading(false)           // or ek bar plans purchase  ho jayenge toh loading band ho jayega.  
+    try {
+      const { data } =await axios.get('/api/credit/plan', {
+        headers: {Authorization: token}
+      })
+      if (data.success){
+        setPlans(data.plans)
+      }else{
+        toast.error(data.message || 'Failed to fetch plans.')
+      }
+    } catch (error) {
+      toast.error(error.message)
+    }
+    setLoading(false)
+  }
+
+  const purchasePlan = async(planId) => {
+    try {
+      const { data } = await axios.post('/api/credit/purchase', {planId}, {headers: {Authorization: token}})
+      if (data.success) {
+        window.location.href = data.url
+      }else{
+        toast.error(data.message)
+      }
+    } catch (error) {
+      toast.error(error.message)
+    }
   }
 
 
@@ -36,7 +65,7 @@ const Credits = () => {
                 ))}
               </ul>
             </div>
-            <button className='mt-6 bg-purple-600 hover:bg-purple-700 active-800 text-white font-medium py-2 rounded transition-colors cursor-pointer'>Buy Now</button>        {/*  yaha hum har ek plans ke sath ek buy now ka button add kiye hai  */}
+            <button onClick={()=> toast.promise(purchasePlan(plan._id), {loading: 'Processing....'})} className='mt-6 bg-purple-600 hover:bg-purple-700 active-800 text-white font-medium py-2 rounded transition-colors cursor-pointer'>Buy Now</button>        {/*  yaha hum har ek plans ke sath ek buy now ka button add kiye hai  */}
           </div>
         ))}
       </div>

@@ -1,10 +1,11 @@
 import React, { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useAppContext } from '../context/AppContext'
 
 const Loading = () => {
 
   const navigate = useNavigate()      // isko hum path set krne ke liye use kr rahe hai jaise niche jaha navigate ko use kiye hai th waha pe hum => / ko as a path bheje hai 
-  
+  const {fetchUser} = useAppContext()
 
   useEffect(()=> {
     const timeout = setTimeout(()=> {

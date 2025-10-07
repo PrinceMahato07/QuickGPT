@@ -54,7 +54,7 @@ export const AppContextProvider =({children}) => {
                 setChats(data.chats)
                 // If the user has no chats, create one
                 if(data.chats.length === 0){
-                    await createNewChat();
+                    await createNewChat();   // jab user login karega and uske pas koi new chat nhi hoga toh automatically new chat generate hojayega 
                     return fetchUsersChats()
                 }else{
                     setSelectedChat(data.chats[0])
@@ -66,6 +66,7 @@ export const AppContextProvider =({children}) => {
             toast.error(error.message)
         }
     }
+    
 
     useEffect(() => {              // yeh useEffect hum theme ko use krne ke liye bannaye hai 
         if(theme === 'dark') {

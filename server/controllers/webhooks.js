@@ -18,12 +18,15 @@ export const stripeWebhooks = async (req, res)=> {                    //  yaha h
     try {
         switch (event.type) {                       //   yaha hum apne event ko check kr rahe hai 
             case "payment_intent.succeeded": {
+            
+                  
                 const paymentIntent = event.data.object;
                 const sessionList = await stripe.checkout.sessions.list({
                     payment_intent: paymentIntent.id,
                 })
 
                 const session = sessionList.data[0];
+                 
                 const {transactionId, appId} = session.metadata;             // hum jo metadata banaye thae usme se  transactionId and appId le rahe hai 
 
                 if(appId === 'quickgpt'){       // agr appId ka value quickgpt milta hai metadata se toh ab hum transaction id ko verify karenge

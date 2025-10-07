@@ -65,7 +65,7 @@ const Credits = () => {
                 ))}
               </ul>
             </div>
-            <button onClick={()=> toast.promise(purchasePlan(plan._id), {loading: 'Processing....'})} className='mt-6 bg-purple-600 hover:bg-purple-700 active-800 text-white font-medium py-2 rounded transition-colors cursor-pointer'>Buy Now</button>        {/*  yaha hum har ek plans ke sath ek buy now ka button add kiye hai  */}
+            <button onClick={()=> toast.promise(purchasePlan(plan._id), {loading: 'Processing...'})} className='mt-6 bg-purple-600 hover:bg-purple-700 active-800 text-white font-medium py-2 rounded transition-colors cursor-pointer'>Buy Now</button>        {/*  yaha hum har ek plans ke sath ek buy now ka button add kiye hai  */}
           </div>
         ))}
       </div>

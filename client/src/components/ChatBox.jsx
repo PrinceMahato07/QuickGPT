@@ -160,7 +160,7 @@ const ChatBox = () => {
   )
 }
 
-export default ChatBox
+export default ChatBox;
 
 
 // // iss file se hum apna website ka jo main page hai uska code hai. jaha pe hum search karenge ai se or isshe page mai hai  Ask Me Anything wala message show ho raha hai 

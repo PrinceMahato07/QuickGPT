@@ -49,4 +49,4 @@ export default App
 
 
 
-// hume apna project run krne ke liye sabse pehle client folder ke andar aana parega jiske liye hhum terminal mai => cd client likhenge uske baad hum => npm run dev likhenge terminal mai 
+// hume apna project run krne ke liye sabse pehle client folder ke andar aana parega jiske liye hhum terminal mai => cd client likhenge uske baad hum => npm run dev likhenge terminal mai and backend ke liye => cd server likhenge terminal mai and then => npm run server 

@@ -81,13 +81,13 @@ export const purchasePlan = async (req, res) => {                       // yeh A
                 },
             ],
             mode: 'payment',
-            success_url: `${origin}/loading`,
+            success_url: `${origin}/loading`,              // payment success hone ke baad frontend ke /loading route pe hum pohoch jayenge 
             cancel_url:  `${origin}`,
             metadata:  {transactionId: transaction._id.toString(), appId: 'quickgpt'},             //  yaha hum transactionId ko le rahe hai taki hum transaction ko verify kr paye            
             expires_at: Math.floor(Date.now() / 1000) + 30 *60,  // Expires in 30 minutes yeh payment ka timing
-        });
+            });
 
-        res.json({success: true, url: session.url})
+            res.json({success: true, url: session.url})
 
     } catch (error) {
 

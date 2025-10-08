@@ -5,7 +5,7 @@ const userSchema = new mongoose.Schema({
     name: {type: String, required: true},
     email: {type: String, required: true, unique: true},
     password: {type: String, required: true},
-    credits: {type: Number, default: 20},
+    credits: {type: Number, default: 40},
 })        //  yeh user schema define kiye hai hum yaha 
 
 

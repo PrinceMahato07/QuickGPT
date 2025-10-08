@@ -8,4 +8,4 @@ const creditRouter = express.Router()            // yaha hum express.Router se e
 creditRouter.get('/plan', getPlans)             // yeh /plan path pr route create kiye hai jaha hume sara plans show hoga 
 creditRouter.post('/purchase', protect, purchasePlan)                 // yeh /purchase path pr route create kiye hai jaha pe payment karenge credits ko purchase krne ke liye and iss route ko protect krne ke liye hum protect middleware use kiye hai 
 
-export default creditRouter
+export default creditRouter;

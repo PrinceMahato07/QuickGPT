@@ -8,7 +8,7 @@ import toast from 'react-hot-toast';
 const Sidebar = ({ isMenuOpen, setIsMenuOpen }) => {             // app.jsx file mai jo 
 
   const {chats, setSelectedChat, theme, setTheme, user, navigate, createNewChat, axios, setChats, fetchUsersChats, setToken, token } = useAppContext()   // yaha hum appContext.jsx file ko use kr rahe hai or usme jo hum usestate function banaye thae usme yeh sara chiz ko likhe thae usko bhi yaha use kr rahe hai
-  const [search, setSearch] = useState(' ')              // yeh search box ke liye usestate ko define kiye hai and yahi isme he  hum search history bhi dekh sakte hai 
+  const [search, setSearch] = useState('');              // yeh search box ke liye usestate ko define kiye hai and yahi isme he  hum search history bhi dekh sakte hai 
 
 
   const logout = () => {
@@ -50,7 +50,7 @@ const Sidebar = ({ isMenuOpen, setIsMenuOpen }) => {             // app.jsx file
       { /* yaha hum search box banayenge niche jaha hum search history bhi dekh sakte hai */ }
       <div className= 'flex items-center gap-2 p-3 mt-4 border border-gray-400 dark:border-white/20 rounded-md'>         {/* yeh styling hai humare search chat ka  */}   
         <img src={assets.search_icon} className='w-4 not-dark:invert' alt="" />
-        <input onChange={(e) =>setSearch(e.target.value)} value={search} type="text" placeholder='Search Conversations' className='teext-xs placeholder:text-gray-400 outline-none' />            {/* yaha onChange property bhi use kiye hai taki jab bhi hum kuch search kare toh usko apne aap search state mai save kr de */}
+        <input onChange={(e) => setSearch(e.target.value.trim())} value={search} type="text" placeholder='Search Conversations' className='text-xs placeholder:text-gray-400 outline-none' />            {/* yaha onChange property bhi use kiye hai taki jab bhi hum kuch search kare toh usko apne aap search state mai save kr de */}
       </div>
 
 

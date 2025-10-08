@@ -10,7 +10,7 @@ axios.defaults.baseURL = import.meta.env.VITE_SERVER_URL;
 
 const AppContext = createContext()
 
-export const AppContextProvider =({children}) => {
+export const AppContextProvider = ({children}) => {
 
     const navigate = useNavigate()                   
     const [user, setUser] = useState(null);
@@ -23,16 +23,16 @@ export const AppContextProvider =({children}) => {
 
     const fetchUser = async () => {                        // yeh function hai that will fetch the user whenever the components get loaded // pr yaha jo likhe hai yeh bas user ko set karega 
         try {
-            const {data} = await axios.get('/api/user/data',{headers: {Authorization: token}})
+            const {data} = await axios.get('/api/user/data',{headers: { Authorization: token } })
             if(data.success){
-                setUser(data.user)
+               setUser(data.user)
             }else{
-                toast.error(data.message)
+               toast.error(data.message)
             }
         } catch (error) {
             toast.error(error.message)
         }finally{
-            setLoadingUser(false)
+            setLoadingUser (false)
         }
     }
 
@@ -40,7 +40,7 @@ export const AppContextProvider =({children}) => {
         try {
             if(!user) return toast('Login to create a new chat') 
             navigate('/')
-            await axios.get('/api/chat/create', {headers: {Authorization: token}})
+            const {data} = await axios.get('/api/chat/create', {headers: {Authorization: token}})
             await fetchUsersChats()
         } catch (error) {
             toast.error(error.message)
@@ -110,6 +110,4 @@ export const AppContextProvider =({children}) => {
 }
 
 export const useAppContext =() => useContext(AppContext)             // ab hum iss context se koi bhi data lene ke liye hum yeh useAppContext ko use karenge // and ab isko hum main.jsx file mai import karenge 
-
-
 

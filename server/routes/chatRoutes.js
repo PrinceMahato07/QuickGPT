@@ -8,5 +8,5 @@ chatRouter.get('/create', protect, createChat)         //  yaha hum /create pe n
 chatRouter.get('/get', protect, getChats)                //  yaha hum /get pe naya route banaye hai.  // and getChats function ko use kiye hai jo ki controllers folder ke chatController.js file mai controller function banaye thae and isko protect krne ke liye protect middleware bhi use kiye hai
 chatRouter.post('/delete', protect, deleteChat)            //  yaha hum /delete pe naya route banaye hai.  // and deleteChat function ko use kiye hai jo ki controllers folder ke chatController.js file mai controller function banaye thae and isko protect krne ke liye protect middleware bhi use kiye hai
 
-export default chatRouter
+export default chatRouter;
 

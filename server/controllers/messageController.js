@@ -103,7 +103,7 @@ export const imageMessageController = async (req, res) => {        // ab yaha  h
 
 
     } catch (error) {
-        res.json({ success: false, message:error.message})   
+        res.json({ success: false, message:"Monthly Image generation limit has reached, Please use this feature after sometime, ThankYou for Understanding."})   
     }
-}
+};
 

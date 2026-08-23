@@ -85,7 +85,7 @@ export const AppContextProvider = ({children}) => {
             setChats([])
             setSelectedChat(null)
         }
-    }, [user])
+    }, [user?._id])
 
     useEffect(() => {             // hume fetchUser function ko use krne ke liye hum isko likhenge taki jab bhi function execute ho toh components get loaded 
         if(token){

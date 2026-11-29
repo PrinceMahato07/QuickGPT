@@ -25,7 +25,7 @@ export const textMessageController = async (req, res) => {           // yeh cont
 
        // yeh yaha hum gemini ko use krne ke liye code gemini ke website se copy kiye hai or isko likhe hai taki hum apna prompt iss openai mai bhej sake or response le sake 
         const {choices} = await openai.chat.completions.create({
-        model: "gemini-2.0-flash",
+        model: "gemini-3.5-flash-lite",
         messages: [
             {
                role: "user",
@@ -70,10 +70,25 @@ export const imageMessageController = async (req, res) => {        // ab yaha  h
         const encodedPrompt = encodeURIComponent(prompt)     //  yaha pe prompt ko encode kr rahe hai 
 
         //Contruct Imagekit AI generation URL
-        const generatedImageUrl = `${process.env.IMAGEKIT_URL_ENDPOINT}/ ik-genimg-prompt-${encodedPrompt}/quickgpt/${Date.now()}.png?tr=w-800,h-800`;    
+        const generatedImageUrl = `${process.env.IMAGEKIT_URL_ENDPOINT}/ik-genimg-prompt-${encodedPrompt}/quickgpt/${Date.now()}.png?tr=w-800,h-800`;    
 
-        // Trigger generation by fetching from ImageKit
-        const aiImageResponse = await axios.get(generatedImageUrl, {responseType: "arraybuffer"})
+        // // Trigger generation by fetching from ImageKit
+        // const aiImageResponse = await axios.get(generatedImageUrl, {responseType: "arraybuffer"})
+
+        let aiImageResponse
+        let type = ""
+
+        for (let i = 0; i < 12; i++) {
+            aiImageResponse = await axios.get(generatedImageUrl, {responseType: "arraybuffer"})
+            type = aiImageResponse.headers["content-type"] || ""
+            console.log("ImageKit:", type)
+            if (type.startsWith("image/")) break
+            await new Promise(r => setTimeout(r, 5000))
+        }
+
+        if (!type.startsWith("image/")) {
+            return res.json({success: false, message: "Image ready nahi hui, dobara try karo"})
+        }
 
         //Convert to Base64
         const base64Image = `data:image/png;base64,${Buffer.from(aiImageResponse.data,"binary").toString('base64')}`;           // yaha hum convert kr rahe hai image ko jo ki response se arraybuffer ke form mai aarah atha uske base64 mai convert kr rahe hai

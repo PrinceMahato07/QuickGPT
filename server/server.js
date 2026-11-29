@@ -1,4 +1,5 @@
 import express from 'express'
+import dns from 'node:dns'
 import 'dotenv/config'         // isko import kiye hai taki hum environment variable ko use kr sake
 import cors from 'cors'
 import connectDB from './configs/db.js'          //  yaha hum import kiye hai connectDB function ko jo ki => db.js file mai likhe hai and isko likhen ke baad hum niche yeh likhenge => await connectDB() jisse hum iss connectDB function ko call kar rahe hai 
@@ -7,6 +8,8 @@ import chatRouter from './routes/chatRoutes.js'       //  yaha hum chatRouter fu
 import messageRouter from './routes/messageRoutes.js'  //  yaha hum messageRouter function ko import kiye hai jaha pe hum different path ke liye routes create kiye hai and isko yaha niche routes wale section mai use kiye hai 
 import creditRouter from './routes/creditRoutes.js'       //  yaha hum creditRouter function ko import kiye hai jaha pe hum different path ke liye routes create kiye hai and isko yaha niche routes wale section mai use kiye hai 
 import { stripeWebhooks } from './controllers/webhooks.js'    //  yaha hum import kiye hai stripeWebhooks controller function ko jo hum webhooks.js file mai banaye thae
+
+dns.setServers(['8.8.8.8', '1.1.1.1'])
 
 const app = express()
 
